@@ -1,14 +1,19 @@
 import React from 'react';
-import { createRoot } from 'react-dom/client';
+import {createRoot} from 'react-dom/client';
 import './styles.css';
 
 const books = [
-  { id: 1, title: 'Мастер и Маргарита', author: 'Михаил Булгаков', price: 650 },
-  { id: 2, title: '1984', author: 'Джордж Оруэлл', price: 550 },
-  { id: 3, title: 'Маленький принц', author: 'Антуан де Сент-Экзюпери', price: 400 },
+  {id: 1, title: 'Мастер и Маргарита', author: 'Михаил Булгаков', price: 650},
+  {id: 2, title: '1984', author: 'Джордж Оруэлл', price: 550},
+  {
+    id: 3,
+    title: 'Маленький принц',
+    author: 'Антуан де Сент-Экзюпери',
+    price: 400,
+  },
 ];
 
-function BookCard({ book, onAdd }) {
+function BookCard({book, onAdd}) {
   return (
     <article data-testid="book-card">
       <h3>{book.title}</h3>
@@ -21,7 +26,7 @@ function BookCard({ book, onAdd }) {
   );
 }
 
-function CartItem({ book, onAdd, onRemove }) {
+function CartItem({book, onAdd, onRemove}) {
   return (
     <article data-testid="cart-item">
       <h3>{book.title}</h3>
@@ -33,41 +38,34 @@ function CartItem({ book, onAdd, onRemove }) {
   );
 }
 
-
 function App() {
   const [cart, setCart] = React.useState([]);
 
   function addToCart(book) {
-    setCart(currentCart => {
-      const existing = currentCart.find(item => item.id === book.id);
+    setCart((currentCart) => {
+      const existing = currentCart.find((item) => item.id === book.id);
 
       if (existing) {
-        return currentCart.map(item =>
-          item.id === book.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
+        return currentCart.map((item) =>
+          item.id === book.id ? {...item, quantity: item.quantity + 1} : item,
         );
       }
 
-      return [...currentCart, { ...book, quantity: 1 }];
+      return [...currentCart, {...book, quantity: 1}];
     });
   }
 
   function removeFromCart(bookId) {
-    setCart(currentCart =>
-      currentCart.filter(item => item.id !== bookId)
-    );
+    setCart((currentCart) => currentCart.filter((item) => item.id !== bookId));
   }
 
-  const total = cart.reduce(
-    (sum, book) => sum + book.price * book.quantity, 0
-  );
+  const total = cart.reduce((sum, book) => sum + book.price * book.quantity, 0);
 
   return (
     <>
       <h1>Книжный магазин</h1>
       <section>
-        {books.map(book => (
+        {books.map((book) => (
           <BookCard key={book.id} book={book} onAdd={addToCart} />
         ))}
       </section>
@@ -78,7 +76,7 @@ function App() {
       {cart.length === 0 && <p>Корзина пуста</p>}
 
       <section data-testid="cart-list">
-        {cart.map(book => (
+        {cart.map((book) => (
           <CartItem
             key={book.id}
             book={book}
