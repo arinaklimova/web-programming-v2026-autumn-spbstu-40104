@@ -1,12 +1,28 @@
 import {Course} from './model.js';
 
-let courses = [];
+let courses = loadCourses();
 
 const courseForm = document.querySelector('[data-testid="entity-form"]');
 const courseList = document.querySelector('[data-testid="entity-list"]');
 
 function delay() {
   return new Promise((resolve) => setTimeout(resolve, 300));
+}
+
+function saveCourses() {
+  localStorage.setItem('courses', JSON.stringify(courses));
+}
+
+function loadCourses() {
+  const data = localStorage.getItem('courses');
+
+  if (!data) {
+    return [];
+  }
+
+  return JSON.parse(data).map(
+    (c) => new Course(c.courseId, c.title, c.students),
+  );
 }
 
 async function addCourse(courseId, title) {
@@ -18,6 +34,7 @@ async function addCourse(courseId, title) {
   }
 
   courses.push(new Course(courseId, title));
+  saveCourses();
   renderCourses();
   courseForm.reset();
 }
@@ -26,6 +43,7 @@ async function removeCourse(courseId) {
   await delay();
 
   courses = courses.filter((c) => c.courseId !== courseId);
+  saveCourses();
   renderCourses();
 }
 
@@ -38,6 +56,7 @@ async function addStudent(course, student) {
   }
 
   course.addStudent(student);
+  saveCourses();
   renderCourses();
 }
 
@@ -45,6 +64,7 @@ async function removeStudent(course, studentId) {
   await delay();
 
   course.removeStudent(studentId);
+  saveCourses();
   renderCourses();
 }
 
