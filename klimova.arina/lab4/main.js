@@ -50,6 +50,15 @@ async function removeCourse(courseId) {
 async function addStudent(course, student) {
   await delay();
 
+  const conflictingStudent = courses
+    .flatMap((c) => c.students)
+    .find((s) => s.id === student.id && s.name !== student.name);
+
+  if (conflictingStudent) {
+    alert('Этот ID уже принадлежит другому студенту');
+    return;
+  }
+
   if (course.students.some((s) => s.id === student.id)) {
     alert('Студент уже записан на курс');
     return;
